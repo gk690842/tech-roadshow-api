@@ -37,3 +37,22 @@ Traceback (most recent call last):
     out.append((f >= 0.3 or None, f"Matches the source (score {f:.2f})" if f >= 0.3 else f"Low match with source ({f:.2f}) — compare before posting"))
                 ^^^^^^^^
 TypeError: '>=' not supported between instances of 'str' and 'float'
+
+output of grep command
+./run_agent.py:39:        if made >= DRAFTS_PER_RUN or s["score"] < MIN_SCORE:
+./run_agent.py:52:            print(f"📝 Draft #{did}: {s['title'][:70]} (score {s['score']})")
+./agent/checklist.py:24:        out.append((f >= 0.3 or None, f"Matches the source (score {f:.2f})" if f >= 0.3 else f"Low match with source ({f:.2f}) — compare before posting"))
+./agent/db.py:18:        score REAL DEFAULT 0, drafted INTEGER DEFAULT 0);
+./agent/collector.py:1:"""Monitors trending sources (RSS, Google Trends, YouTube) and scores stories."""
+./agent/collector.py:63:def score(published, n):
+./agent/collector.py:94:            c.execute("""INSERT INTO stories(key,title,summary,link,source,published,first_seen,sources,score)
+./agent/collector.py:96:                      it["published"].isoformat(), db.now(), json.dumps([it["source"]]), score(it["published"], 1)))
+./agent/collector.py:109:        r["score"] = score(datetime.fromisoformat(r["published"]), r["seen_count"])
+./agent/collector.py:110:    rows.sort(key=lambda r: r["score"], reverse=True)
+./agent/insights.py:26:            stats["score"] = stats.get("likes", 0) + 3 * stats.get("comments", 0) + 4 * stats.get("saved", 0) + 4 * stats.get("shares", 0)
+./agent/insights.py:47:        if not ts or "score" not in st:
+./agent/insights.py:50:        by_hour[t.hour].append(st["score"])
+./agent/insights.py:51:        by_day[t.strftime("%A")].append(st["score"])
+./dashboard.py:720:        x.metric("Score", s["score"])
+./dashboard.py:806:                     "Reach": sst.get("reach"), "Saves": sst.get("saved"), "Shares": sst.get("shares"), "Score": sst.get("score"),
+./dashboard.py:815:                st.write(f"**{r['Headline']}** — score {r['Score']} ({r['Likes']} likes, {r['Comments']} comments)")
