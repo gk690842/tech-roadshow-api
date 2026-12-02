@@ -58,4 +58,4 @@ output of grep command
 ./dashboard.py:815:                st.write(f"**{r['Headline']}** — score {r['Score']} ({r['Likes']} likes, {r['Comments']} comments)")
 
 
-cd ~/ufd-agent && source venv/bin/activate && python -c "import importlib; [print(('✅ ' if not (e:=None) else '')+m) if importlib.util.find_spec('agent.'+m) else print('❌ MISSING: agent/'+m+'.py') for m in ['db','envfile','llm','wiki','images','ocr','writer','renderer','publisher','notifier','exporter','checklist','telegram_bot','dupes','collector','link_import','prompt_post','pipeline','reels','insights','jobs']]"
+cd ~/ufd-agent && source venv/bin/activate && python -c "import os; [print(('✅ ' if os.path.exists('agent/'+m+'.py') else '❌ MISSING: ')+'agent/'+m+'.py') for m in ['__init__','db','envfile','llm','wiki','images','ocr','writer','renderer','publisher','notifier','exporter','checklist','telegram_bot','dupes','collector','link_import','prompt_post','pipeline','reels','insights','jobs']]"
